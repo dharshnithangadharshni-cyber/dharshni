@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biography | Liquid Glass</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #0b1220;
+            --surface: rgba(255, 255, 255, 0.08);
+            --surface-strong: rgba(255, 255, 255, 0.14);
+            --text: #f5f7fb;
+            --muted: #a5afc4;
+            --accent: #7fd1ff;
+            --accent-soft: rgba(127, 209, 255, 0.2);
+            --radius: 28px;
+            --shadow: 0 25px 80px rgba(0, 0, 0, 0.35);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient(circle at top left, rgba(127, 209, 255, 0.24), transparent 24%),
+                        radial-gradient(circle at top right, rgba(164, 0, 255, 0.18), transparent 20%),
+                        linear-gradient(180deg, #07111f 0%, #091623 45%, #0d1c31 100%);
+            color: var(--text);
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 25% 10%, rgba(255,255,255,0.12), transparent 18%),
+                        radial-gradient(circle at 80% 20%, rgba(127, 209, 255, 0.18), transparent 15%);
+            pointer-events: none;
+        }
+
+        .page {
+            position: relative;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 48px 24px 64px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 360px) 1fr;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .glass-card {
+            background: var(--surface);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            box-shadow: var(--shadow);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .profile-panel {
+            padding: 32px;
+        }
+
+        .profile-photo {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 32px;
+            object-fit: cover;
+            border: 1px solid rgba(255,255,255,0.16);
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
+        }
+
+        .profile-meta {
+            margin-top: 26px;
+            display: grid;
+            gap: 18px;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 999px;
+            background: rgba(127, 209, 255, 0.12);
+            color: var(--accent);
+            font-size: 0.95rem;
+            letter-spacing: 0.02em;
+        }
+
+        .hero-copy {
+            padding: 40px 0 0;
+        }
+
+        .eyebrow {
+            margin: 0 0 16px;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.24em;
+            font-size: 0.78rem;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(2.55rem, 4vw, 4.2rem);
+            line-height: 0.98;
+        }
+
+        p.lead {
+            margin: 24px 0 0;
+            max-width: 65ch;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--muted);
+        }
+
+        .stats {
+            margin: 40px 0 0;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .stat {
+            padding: 22px 20px;
+            border-radius: 24px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 1.55rem;
+            margin-bottom: 10px;
+        }
+
+        .section {
+            margin-top: 42px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 26px;
+        }
+
+        .section-card {
+            background: var(--surface-strong);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 32px;
+            border-radius: var(--radius);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
+        }
+
+        .section-card h2 {
+            margin-top: 0;
+            font-size: 1.35rem;
+        }
+
+        .section-card p {
+            color: var(--muted);
+            line-height: 1.85;
+        }
+
+        .skill-chip {
+            display: inline-flex;
+            margin: 0 10px 10px 0;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: rgba(127, 209, 255, 0.12);
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        .timeline {
+            margin-top: 24px;
+            display: grid;
+            gap: 18px;
+        }
+
+        .timeline-item {
+            padding: 22px;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.05);
+        }
+
+        .timeline-item time {
+            display: block;
+            color: var(--accent);
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .footer-note {
+            margin-top: 52px;
+            padding: 22px 26px;
+            border-radius: 28px;
+            background: rgba(127, 209, 255, 0.08);
+            border: 1px solid rgba(127, 209, 255, 0.14);
+            color: #d7e4ff;
+        }
+
+        @media (max-width: 900px) {
+            .hero, .section {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-copy {
+                padding-top: 0;
+            }
+        }
+
+        @media (max-width: 620px) {
+            .page {
+                padding: 28px 18px 48px;
+            }
+
+            .profile-panel {
+                padding: 24px;
+            }
+
+            .section-card, .stat, .timeline-item {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <section class="hero">
+            <article class="glass-card profile-panel">
+                <img class="profile-photo" src="https://images.unsplash.com/photo-1502685104226-ee32379fefbe?auto=format&fit=crop&w=800&q=80" alt="Profile portrait">
+                <div class="profile-meta">
+                    <span class="pill">Creative Technologist</span>
+                    <div>
+                        <h2>Dharmesh Patel</h2>
+                        <p style="margin: 8px 0 0; color: var(--muted);">Designing thoughtful experiences with clean visuals, subtle motion, and intuitive detail.</p>
+                    </div>
+                    <div class="stats">
+                        <div class="stat">
+                            <strong>8+</strong>
+                            Years Experience
+                        </div>
+                        <div class="stat">
+                            <strong>20+</strong>
+                            Projects Delivered
+                        </div>
+                        <div class="stat">
+                            <strong>5</strong>
+                            Core Skills
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="hero-copy">
+                <p class="eyebrow">About me</p>
+                <h1>Beautiful experiences shaped with modern Liquid Glass style.</h1>
+                <p class="lead">I build elegant personal profiles, landing pages, and portfolio experiences inspired by the Apple aesthetic. My focus is on soft gradients, ambient depth, and polished layout that feels both futuristic and accessible.</p>
+                <div class="stats">
+                    <div class="stat">
+                        <strong>Design</strong>
+                        UI / UX, visual systems, branding
+                    </div>
+                    <div class="stat">
+                        <strong>Code</strong>
+                        HTML, CSS, responsive interaction
+                    </div>
+                    <div class="stat">
+                        <strong>Story</strong>
+                        Clarity, empathy, product thinking
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section class="section">
+            <div class="section-card">
+                <h2>Bio</h2>
+                <p>With a passion for subtle, premium interface design, I combine clean layout with glassmorphism effects and soft motion cues. My work blends aesthetics from modern OS design with practical clarity for biographies, product pages, and brand storytelling.</p>
+                <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px;">
+                    <span class="skill-chip">Liquid Glass</span>
+                    <span class="skill-chip">Minimal Layout</span>
+                    <span class="skill-chip">Responsive Web</span>
+                    <span class="skill-chip">Accessibility</span>
+                    <span class="skill-chip">Visual Rhythm</span>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h2>Journey</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <time>2025</time>
+                        <strong>Lead UI Designer</strong>
+                        <p>Driving cross-platform visual systems and story-led product flows for modern web experiences.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <time>2023</time>
+                        <strong>Creative Web Specialist</strong>
+                        <p>Delivered polished biographies and landing pages with focus on motion, layout, and brand voice.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <time>2021</time>
+                        <strong>Digital Product Designer</strong>
+                        <p>Designed intuitive interfaces for startups, blending vibrant color with clean typography and glass-like panels.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="footer-note">
+            <strong>Note:</strong> This page uses soft blur, layered surfaces, and elevated cards to create an Apple-inspired glass design without relying on JavaScript. It is fully responsive and optimized for modern browsers.
+        </div>
+    </div>
+</body>
+</html>
